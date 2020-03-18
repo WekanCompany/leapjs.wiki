@@ -3,7 +3,7 @@
 - [Introduction](#markdown-header-introduction)
 - [Prerequisites](#markdown-header-prerequisites)
 - [Limitations](#markdown-header-limitations)
-- [Installation](#markdown-header-installation)
+- [Installation](#markdown-header-getting-started)
 - [Configuring the server](#markdown-header-configuring-the-server)
 - [Seeding](#markdown-header-seeding)
 - [Running the server](#markdown-header-running-the-server)
@@ -22,7 +22,7 @@ Please make sure that [Nodejs](https://nodejs.org/) (>=10.16.x) is installed on 
 
 - only supports MongoDB
 
-## Installation
+## Getting started
 
 To get started, you can either generate a project with our CLI [Generator](https://www.npmjs.com/package/@leapjs/cli) 
 
