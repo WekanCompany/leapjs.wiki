@@ -66,6 +66,7 @@ Finally, you need to provide a `DEFAULT_ADMIN_EMAIL` and `DEFAULT_ADMIN_PASSWORD
 You're almost done, now you only need to run the below command to setup an administrator role and a single administrator with complete system access.
 
 ```
+npm run build
 npm run seed
 ```
 
