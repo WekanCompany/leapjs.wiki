@@ -3,7 +3,7 @@
 - [Introduction](#markdown-header-introduction)
 - [Prerequisites](#markdown-header-prerequisites)
 - [Limitations](#markdown-header-limitations)
-- [Installation](#markdown-header-getting-started)
+- [Getting started](#markdown-header-getting-started)
 - [Configuring the server](#markdown-header-configuring-the-server)
 - [Seeding](#markdown-header-seeding)
 - [Running the server](#markdown-header-running-the-server)
