@@ -1,13 +1,3 @@
-# Contents 
-
-- [Introduction](#markdown-header-introduction)
-- [Prerequisites](#markdown-header-prerequisites)
-- [Limitations](#markdown-header-limitations)
-- [Getting started](#markdown-header-getting-started)
-- [Configuring the server](#markdown-header-configuring-the-server)
-- [Seeding](#markdown-header-seeding)
-- [Running the server](#markdown-header-running-the-server)
-
 ## Introduction
 
 Leap.js is a lightweight Node.js framework to accelerate the building of efficient and scalable server-side applications with Typescript. It is built with and fully supports [Typescript](https://www.typescriptlang.org/)
