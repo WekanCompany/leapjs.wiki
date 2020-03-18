@@ -6,7 +6,7 @@ Under the hood, the framework makes use of Express. The framework provides a lay
 
 ## Prerequisites
 
-Please make sure that [Nodejs](https://nodejs.org/) (>=10.16.x) is installed on your system
+Please make sure that [Nodejs](https://nodejs.org/) (>=10.x.x) is installed on your system
 
 ## Limitations
 
