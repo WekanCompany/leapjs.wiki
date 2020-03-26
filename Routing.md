@@ -1,8 +1,97 @@
+# Routing
+
 Lets you create controller classes with methods as route handlers.
+
+# Table of Contents
+
+- [Routing](#routing)
+- [Table of Contents](#table-of-contents)
+  - [Installation](#installation)
+  - [Example controller](#example-controller)
+  - [Using Request and Response](#using-request-and-response)
+      - [Prefix all controllers routes](#prefix-all-controllers-routes)
+      - [Controllers with base routes](#controllers-with-base-routes)
+      - [Inject route parameters](#inject-route-parameters)
+      - [Inject query parameters](#inject-query-parameters)
+      - [Inject request body](#inject-request-body)
+      - [Inject request header parameters](#inject-request-header-parameters)
+      - [Inject cookie parameters](#inject-cookie-parameters)
+      - [Inject uploaded file](#inject-uploaded-file)
+  - [Using middlewares](#using-middlewares)
+    - [Use existing middleware](#use-existing-middleware)
+    - [Creating your own middleware](#creating-your-own-middleware)
+  - [Dependency Injection](#dependency-injection)
+  - [Reference](#reference)
+      - [Controller Decorators](#controller-decorators)
+      - [Controller Action Decorators](#controller-action-decorators)
+      - [Method Parameter Decorators](#method-parameter-decorators)
+      - [Middleware Decorators](#middleware-decorators)
 
 ## Installation
 
 `npm install @leapjs/router`
+
+## Example controller
+
+```typescript
+import {
+  Controller,
+  Param,
+  Body,
+  Res,
+  Get,
+  Post,
+  Put,
+  Delete,
+} from '@leapjs/router';
+
+@Controller('/users')
+export class UserController {
+  private users: User[];
+
+  @Get()
+  getMany(@Res() res: Response) {
+    return res.status(HttpStatus.OK).json({ data: { users: this.users } });
+  }
+
+  @Get('/:id')
+  getOne(@Param('id') id: number) {
+    // user = service.getOne
+    return res.status(HttpStatus.OK).json({ data: { user } });
+  }
+
+  @Post()
+  createOne(@Body() user: User) {
+    // ...
+    // this.users.push(user)
+    return res.status(HttpStatus.CREATED).json({ data: { user: user._id } });
+  }
+
+  @Put('/:id')
+  replaceOne(@Param('id') id: number, @Body() user: any) {
+    // ...
+    return res.status(HttpStatus.OK).json({ data: { user } });
+  }
+
+  @Delete('/:id')
+  deleteOne(@Param('id') id: number) {
+    // ...
+    return res.status(HttpStatus.OK).json({ data: { user: user._id } });
+  }
+}
+```
+
+Then register the controller by passing it to `LeapApplication` during creation
+
+```typescript
+application.create(new ExpressAdapter(), {
+  prefix: 'v1',
+  whitelist: configuration.corsWhitelistedDomains,
+  controllers: [UserController, AuthController, RoleController],
+  beforeMiddlewares: [helmet(), json(acFilterAttributes)],
+  afterMiddlewares: [ErrorHandler],
+});
+```
 
 ## Using Request and Response
 
@@ -263,68 +352,6 @@ export class UsersController {
   constructor( @inject(UserService) private readonly userService: UserService;) {}
   ...
 }
-```
-
-## Controller example
-
-```typescript
-import {
-  Controller,
-  Param,
-  Body,
-  Res,
-  Get,
-  Post,
-  Put,
-  Delete,
-} from '@leapjs/router';
-
-@Controller('/users')
-export class UserController {
-  private users: User[];
-
-  @Get()
-  getMany(@Res() res: Response) {
-    return res.status(HttpStatus.OK).json({ data: { users: this.users } });
-  }
-
-  @Get('/:id')
-  getOne(@Param('id') id: number) {
-    // user = service.getOne
-    return res.status(HttpStatus.OK).json({ data: { user } });
-  }
-
-  @Post()
-  createOne(@Body() user: User) {
-    // ...
-    // this.users.push(user)
-    return res.status(HttpStatus.CREATED).json({ data: { user: user._id } });
-  }
-
-  @Put('/:id')
-  replaceOne(@Param('id') id: number, @Body() user: any) {
-    // ...
-    return res.status(HttpStatus.OK).json({ data: { user } });
-  }
-
-  @Delete('/:id')
-  deleteOne(@Param('id') id: number) {
-    // ...
-    return res.status(HttpStatus.OK).json({ data: { user: user._id } });
-  }
-}
-```
-
-Then register the controller by passing it to `LeapApplication` during creation
-
-```typescript
-application.create(new ExpressAdapter(), {
-  prefix: 'v1',
-  whitelist: configuration.corsWhitelistedDomains,
-  controllers: [UserController, AuthController, RoleController],
-  beforeMiddlewares: [helmet(), json(acFilterAttributes)],
-  afterMiddlewares: [ErrorHandler],
-});
 ```
 
 ## Reference
