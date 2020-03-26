@@ -1,3 +1,5 @@
+# Queues
+
 Queues are a powerful design pattern that help you deal with common application scaling and performance challenges.
 
 LeapJS currently supports queues using RabbitMQ
@@ -32,6 +34,12 @@ if (publisher.isConnected()) {
   receiver.listen(queueName, Mail.defaultMailHandler);
 }
 ```
+
+**Note that the defaultMailHandler acknowledges the receipt of the message using `receiver.ack(args)`.**
+
+**Queues are set to not use auto acknowledgement by default and it is upto the consumer/receiver to acknowledge successful receipt of the message**
+
+You can use a publisher to push messages to the queue, while receivers can be used to consume the messages pushed onto the queue by one or more publishers
 
 `publisher` provides `init` to establish a connection and `send` to send data to a specific queue
 
