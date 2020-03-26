@@ -82,7 +82,7 @@ You could also directly inject your logger into other classes using `@inject`. F
 
 ## Using the logger for application logging
 
-We can combine several of the techniques above to provide consistent behavior and formatting across both Nest system logging and our own application event/message logging. In this section, we'll show an example of achieve this
+We can combine several of the techniques above to provide consistent behavior and formatting across both Leap system logging and our own application event/message logging. In this section, we'll show an example of achieve this
 
 ```typescript
 import { Injectable, ILogger } from '@leapjs/common';
@@ -94,8 +94,8 @@ export class MyLogger extends ILogger {...}
 Next, @inject your custom logger, like this:
 
 ```typescript
-import { Injectable } from '@nestjs/common';
-import { MyLogger } from './my-logger.service';
+import { Injectable } from '@leapjs/common';
+import { MyLogger } from './my-logger';
 
 @Injectable()
 export class AuthService {
