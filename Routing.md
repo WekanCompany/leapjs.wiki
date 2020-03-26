@@ -1,4 +1,4 @@
-The router module lets you create controller classes with methods as route handlers.
+Lets you create controller classes with methods as route handlers.
 
 ## Installation
 
@@ -180,8 +180,192 @@ getOne(@Param("id") id: number) {
 }
 ```
 
-This way the Authentication and accessControl() middleware will be applied only for `getOne` route handler and will be executed before the route handler runs. 
+This way the Authentication and accessControl() middleware will be applied only for `getOne` route handler and will be executed before the route handler runs.
 
 The order In the above example, first the Authentication middleware runs and then passes onto accessControl()
 
 To execute middleware after action use `@UseAfter` decorator instead.
+
+To use middleware per-controller,
+
+```typescript
+import { Controller, UseBefore } from 'routing-controllers';
+let compression = require('compression');
+
+@Controller()
+@UseBefore(accessControl())
+@UseBefore(Authentication)
+export class UserController {}
+```
+
+This way both middleware will be applied to all methods/route handlers of `UserController`,
+and will be executed before any route handlers. `@UseAfter` can be used similarly.
+
+If you want to use a middleware globally for all controllers you can simply register it during bootstrap:
+
+```typescript
+const server = application.create(new ExpressAdapter(), {
+  prefix: 'v1',
+  controllers: [UserController, AuthController, RoleController],
+  beforeMiddlewares: [helmet(), json(acFilterAttributes)],
+  afterMiddlewares: [ErrorHandler],
+});
+```
+
+### Creating your own middleware
+
+Here is example of creating middleware for express.js:
+
+There are two ways of creating middleware:
+
+First, you can create a simple middleware function:
+
+```typescript
+export function RequestLogger(
+  request: any,
+  response: any,
+  next?: (err?: any) => any,
+): any {
+  ...
+  next();
+}
+```
+
+Second you can create a class, the same class can contain both before and after middleware
+
+```typescript
+import { Middleware } from '@leapjs/router';
+
+@Middleware()
+class Authentication {
+  public before(req: any, res: Response, next: NextFunction): any {
+    ...
+    next()
+  }
+  public after(req: any, res: Response, next: NextFunction): any {
+    ...
+    next()
+  }
+}
+```
+
+Then you can use them using any of the methods mentioned in the previous section.
+
+## Dependency Injection
+
+`@leapjs/router` support DI out of the box and can resolve all controller and middleware dependencies.
+
+That's it, now you can inject your services into your controllers:
+
+```typescript
+@Controller()
+export class UsersController {
+  constructor( @inject(UserService) private readonly userService: UserService;) {}
+  ...
+}
+```
+
+## Controller example
+
+```typescript
+import {
+  Controller,
+  Param,
+  Body,
+  Res,
+  Get,
+  Post,
+  Put,
+  Delete,
+} from '@leapjs/router';
+
+@Controller('/users')
+export class UserController {
+  private users: User[];
+
+  @Get()
+  getMany(@Res() res: Response) {
+    return res.status(HttpStatus.OK).json({ data: { users: this.users } });
+  }
+
+  @Get('/:id')
+  getOne(@Param('id') id: number) {
+    // user = service.getOne
+    return res.status(HttpStatus.OK).json({ data: { user } });
+  }
+
+  @Post()
+  createOne(@Body() user: User) {
+    // ...
+    // this.users.push(user)
+    return res.status(HttpStatus.CREATED).json({ data: { user: user._id } });
+  }
+
+  @Put('/:id')
+  replaceOne(@Param('id') id: number, @Body() user: any) {
+    // ...
+    return res.status(HttpStatus.OK).json({ data: { user } });
+  }
+
+  @Delete('/:id')
+  deleteOne(@Param('id') id: number) {
+    // ...
+    return res.status(HttpStatus.OK).json({ data: { user: user._id } });
+  }
+}
+```
+
+Then register the controller by passing it to `LeapApplication` during creation
+
+```typescript
+application.create(new ExpressAdapter(), {
+  prefix: 'v1',
+  whitelist: configuration.corsWhitelistedDomains,
+  controllers: [UserController, AuthController, RoleController],
+  beforeMiddlewares: [helmet(), json(acFilterAttributes)],
+  afterMiddlewares: [ErrorHandler],
+});
+```
+
+## Reference
+
+#### Controller Decorators
+
+| Signature                        | Example                                      | Description                                                                                                        |
+| -------------------------------- | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| `@Controller(baseRoute: string)` | `@Controller("/users") class SomeController` | Classes marked with this decorator are registered as controllers and its methods are registered as route handlers. |
+
+#### Controller Action Decorators
+
+| Signature &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Example &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | express.js equivalent &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `@Get(route: string)`                                                                                                                                                                             | `@Get("/users") all()`                                                                                               | `app.get("/users", all)`                                                                                                                                                                                                                                                                                                                                     |
+| `@Post(route: string)`                                                                                                                                                                            | `@Post("/users") save()`                                                                                             | `app.post("/users", save)`                                                                                                                                                                                                                                                                                                                                   |
+| `@Put(route: string)`                                                                                                                                                                             | `@Put("/users/:id") update()`                                                                                        | `app.put("/users", update)`                                                                                                                                                                                                                                                                                                                                  |
+| `@Patch(route: string)`                                                                                                                                                                           | `@Patch("/users/:id") patch()`                                                                                       | `app.patch("/users/:id", patch)`                                                                                                                                                                                                                                                                                                                             |
+| `@Delete(route: string)`                                                                                                                                                                          | `@Delete("/users/:id") delete()`                                                                                     | `app.delete("/users/:id", delete)`                                                                                                                                                                                                                                                                                                                           |
+
+#### Method Parameter Decorators
+
+| Signature                                                                              | Example                                                                                               | Description                                                                                 | express.js equivalent              |
+| -------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- | ---------------------------------- |
+| `@Req()`                                                                               | `getAll(@Req() request: Request)`                                                                     | Injects a Request object.                                                                   | `function (request, response)`     |
+| `@Res()`                                                                               | `getAll(@Res() response: Response)`                                                                   | Injects a Response object.                                                                  | `function (request, response)`     |
+| `@Param(name: string)`                                                                 | `get(@Param("id") id: number)`                                                                        | Injects a router parameter.                                                                 | `request.params.id`                | `request.params` |
+| `@QueryParam(name: string)`                                                            | `get(@QueryParam("id") id: number)`                                                                   | Injects a query string parameter.                                                           | `request.query.id`                 |
+| `@Header(name: string)`                                                                | `get(@Header("token") token: string)`                                                                 | Injects a specific request headers.                                                         | `request.headers.token`            |
+| `@Headers()`                                                                           | `get(@Headers() params: any)`                                                                         | Injects all request headers.                                                                | `request.headers`                  |
+| `@Cookie(name: string)`                                                                | `get(@Cookie("username") username: string)`                                                           | Injects a cookie parameter.                                                                 | `request.cookie("username")`       |
+| `@Cookies()`                                                                           | `get(@Cookies() params: any)`                                                                         | Injects all cookies.                                                                        | `request.cookies`                  |
+| `@Session()`                                                                           | `get(@Session() session: any)`                                                                        |
+| `@Body()`                                                                              | `post(@Body() body: any)`                                                                             | Injects the request body                                                                    | `request.body.name`                |
+| `@File(name: string, options?: UploadOptions)`                                         | `post(@File("filename") file: any)`                                                                   | Injects an uploaded file. Options accepts a multer options object.                          | `request.file.file` (using multer) |
+| `@Files({ options: fileUploadOptions, fields: [ { name: string, maxCount: number }]})` | `post(@Files({ options: fileUploadOptions, fields: [ { name: 'album', maxCount: 5 }]}) files: any[])` | Injects multiple uploaded files from the response. Options accepts a multer options object. | `request.files` (using multer)     |
+
+#### Middleware Decorators
+
+| Signature       | Example                                                     | Description                                                     |
+| --------------- | ----------------------------------------------------------- | --------------------------------------------------------------- |
+| `@Middleware()` | `@Middleware() class SomeMiddleware {before(){} after(){}}` | Creates a middleware class.                                     |
+| `@UseBefore()`  | `@UseBefore(CompressionMiddleware)`                         | Uses given middleware before a route handler is being executed. |
+| `@UseAfter()`   | `@UseAfter(CompressionMiddleware)`                          | Uses given middleware after route handler is being executed.    |
