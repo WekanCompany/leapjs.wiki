@@ -8,7 +8,7 @@ Leap makes use of the Express [cors](https://github.com/expressjs/cors) package.
 
 ```typescript
 application.create(new ExpressAdapter(), {
-    whitelist: configuration.whitelistedDomains,
+    whitelist: ['http://localhost:3000'],
     ...
   });
 ```
