@@ -1,5 +1,3 @@
-# Routing
-
 Lets you create controller classes with methods as route handlers.
 
 # Table of Contents
