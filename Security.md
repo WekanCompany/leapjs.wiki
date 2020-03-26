@@ -1,5 +1,3 @@
-# Security
-
 In this section we cover steps that leap takes to help you to increase the security of your applications.
 
 [Helmet](https://github.com/helmetjs/helmet) is included along with leap and is automatically configured as a middleware when you call create a new `LeapApplication`
