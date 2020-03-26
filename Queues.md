@@ -1,5 +1,3 @@
-# Queues
-
 Queues are a powerful design pattern that help you deal with common application scaling and performance challenges.
 
 LeapJS currently supports queues using RabbitMQ
