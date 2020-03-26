@@ -6,7 +6,7 @@ Leap is built around the strong design pattern commonly known as Dependency inje
 
 In the example below, Leap will resolve the userService by creating and returning an instance of userService (or, in the normal case of a singleton, returning the existing instance if it has already been requested elsewhere). This dependency is resolved and passed to your controller's constructor (or assigned to the indicated property)
 
-An exmaple is shown below,
+An example is shown below,
 
 First we define an injectable dependency,
 
