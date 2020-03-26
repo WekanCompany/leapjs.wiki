@@ -4,7 +4,7 @@ In this section we cover steps that leap takes to help you to increase the secur
 
 [Helmet](https://github.com/helmetjs/helmet) is included along with the generated leap projects and starter templates and is automatically configured as a middleware
 
-Leap makes use of the Express [cors](https://github.com/expressjs/cors) package. CORS is enabled by default. You can also pass in a list of whitelisted domains when you create a new `LeapApplication` by passing in an array of allowed domains
+Leap makes use of the Express [cors](https://github.com/expressjs/cors) package. CORS is enabled by default. You can also pass in a list of whitelisted origins when you create a new `LeapApplication` by passing in an array of allowed origins
 
 ```typescript
 application.create(new ExpressAdapter(), {
