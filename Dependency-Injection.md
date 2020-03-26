@@ -1,5 +1,3 @@
-# Dependency Injection
-
 Dependency injection is an inversion of control (IoC) technique wherein you delegate instantiation of dependencies to the IoC container (in our case, the LeapJS runtime), instead of doing it in your own code imperatively.
 
 Leap is built around the strong design pattern commonly known as Dependency injection. We recommend reading this good [article](https://martinfowler.com/articles/injection.html) by Martin Fowler to better understand the concept.
