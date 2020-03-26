@@ -8,6 +8,7 @@ Under the hood, the framework makes use of Express. The framework provides a lay
 
 Please make sure that [Nodejs](https://nodejs.org/) (>=10.x.x) is installed on your system
 
-## Limitations
+## Limitations in the current release
 
-- only supports MongoDB
+- The Scheduler, Queue and CRUD modules only support MongoDB
+- Queue only has support for RabbitMQ 
