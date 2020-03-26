@@ -1,3 +1,5 @@
+# Routing
+
 Lets you create controller classes with methods as route handlers.
 
 # Table of Contents
@@ -97,7 +99,7 @@ You can use the request and response objects by injecting them into the method u
 
 ```typescript
 import { Request, Response } from 'express';
-import { Controller, Req, Res, Get } from 'routing-controllers';
+import { Controller, Req, Res, Get } from '@leapjs/router';
 
 @Controller()
 export class UserController {
@@ -254,7 +256,7 @@ There are multiple ways to use middleware. For eg.,
 To apply middleware to specific routes
 
 ```typescript
-import {Controller, Get, UseBefore} from "routing-controllers";
+import {Controller, Get, UseBefore} from "@leapjs/router";
 import Authentication from 'common/middleware/auth';
 
 // ...
@@ -276,7 +278,7 @@ To execute middleware after action use `@UseAfter` decorator instead.
 To use middleware per-controller,
 
 ```typescript
-import { Controller, UseBefore } from 'routing-controllers';
+import { Controller, UseBefore } from '@leapjs/router';
 let compression = require('compression');
 
 @Controller()
