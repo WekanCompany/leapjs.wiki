@@ -1,5 +1,3 @@
-# Logger
-
 Leap comes with a built-in text-based logger which is used during application bootstrapping and several other circumstances such as displaying caught exceptions (i.e., system logging). This functionality is provided via the Logger class in the @leapjs/common package.
 
 You can completely override the default logger or customize the default logger by extending it.
