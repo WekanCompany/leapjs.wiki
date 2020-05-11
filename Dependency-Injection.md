@@ -22,8 +22,6 @@ Then we ask Leap to inject this into another class. Note that the class into whi
 ```typescript
 @injectable()
 class Ninja implements Warrior {
-  private katana: Weapon;
-
   constructor(@inject(() => Katana) private katana: Weapon) {}
 
   public fight(): string {
